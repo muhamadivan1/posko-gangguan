@@ -1,0 +1,22 @@
+# Blueprint Render: buat layanan web Go gratis dari repository ini.
+# Panduan lengkap ada di docs/PANDUAN_HOSTING.md.
+services:
+  - type: web
+    name: posko-gangguan
+    runtime: go
+    plan: free
+    buildCommand: go build -o posko ./cmd/posko
+    startCommand: ./posko
+    healthCheckPath: /healthz
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: LOG_FORMAT
+        value: json
+      # Disk layanan gratis tidak permanen. Data kembali ke data demo
+      # setiap kali layanan tidur lalu bangun lagi. Untuk demo, ini justru baik.
+      - key: DATA_FILE
+        value: data/posko.json
+      # Isi API_KEY di dashboard Render bila ingin mengunci perubahan data.
+      - key: API_KEY
+        sync: false
