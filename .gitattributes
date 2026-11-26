@@ -1,0 +1,4 @@
+# Simpan semua berkas teks dengan akhir baris LF, juga di Windows.
+# Ini mencegah gofmt di CI menganggap berkas belum rapi karena CRLF.
+* text=auto eol=lf
+*.png binary

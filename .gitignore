@@ -1,0 +1,17 @@
+# Binary hasil build
+/posko
+/posko.exe
+/bin/
+*.test
+*.out
+coverage.html
+
+# Data lokal (dibuat otomatis saat aplikasi jalan)
+/data/
+
+# Editor dan OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env
