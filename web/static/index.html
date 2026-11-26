@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posko Gangguan · Penugasan Regu</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23c2410c'/><path d='M9 2 4 9h3l-1 5 5-7H8z' fill='white'/></svg>">
+  <!-- Leaflet 1.9.4 (BSD-2) disertakan di folder vendor agar ikut tertanam di binary.
+       Ubin peta tetap diambil dari OpenStreetMap, jadi peta butuh internet. -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="atas">
+    <div class="merek">
+      <span class="logo">⚡</span>
+      <div>
+        <h1>Posko Gangguan</h1>
+        <p>Penugasan regu gangguan distribusi · <span id="versi">-</span></p>
+      </div>
+    </div>
+    <div class="aksi-atas">
+      <span id="koneksi" class="koneksi mati" title="Status koneksi peristiwa langsung">● terputus</span>
+      <label id="wadah-kunci" class="kunci" hidden>Kunci API
+        <input id="kunci" type="password" placeholder="X-API-Key" autocomplete="off">
+      </label>
+      <button id="btn-reset" class="tombol sekunder" hidden>Muat ulang data demo</button>
+    </div>
+  </header>
+
+  <div class="pita">Data fiktif untuk portofolio. Tidak berafiliasi dengan PLN. Target SLA adalah asumsi demo.</div>
+
+  <section class="kpi" id="kpi"></section>
+
+  <main class="tata">
+    <section class="panel antrean">
+      <div class="judul-panel">
+        <h2>Antrean tiket</h2>
+        <select id="filter" aria-label="Saring tiket">
+          <option value="aktif=true">Aktif</option>
+          <option value="">Semua</option>
+          <option value="status=BARU">Belum ada regu</option>
+          <option value="prioritas=TINGGI">Prioritas tinggi</option>
+          <option value="status=SELESAI">Selesai</option>
+        </select>
+      </div>
+      <ul id="daftar-tiket" class="daftar"></ul>
+    </section>
+
+    <section class="panel peta-wadah">
+      <div id="peta"></div>
+      <p class="petunjuk">Klik peta untuk mengisi koordinat laporan baru.</p>
+    </section>
+
+    <section class="panel samping">
+      <div class="tab">
+        <button data-tab="detail" class="aktif">Detail tiket</button>
+        <button data-tab="baru">Laporan baru</button>
+      </div>
+
+      <div id="tab-detail" class="isi-tab">
+        <p class="kosong">Pilih tiket dari antrean atau peta.</p>
+      </div>
+
+      <form id="tab-baru" class="isi-tab form" hidden>
+        <label>Nama pelapor<input name="pelapor" required maxlength="80"></label>
+        <label>ID pelanggan (opsional)<input name="id_pelanggan" maxlength="30"></label>
+        <label>Alamat<input name="alamat" required maxlength="160"></label>
+        <div class="dua">
+          <label>Lat<input name="lat" type="number" step="0.000001" required></label>
+          <label>Lng<input name="lng" type="number" step="0.000001" required></label>
+        </div>
+        <div class="dua">
+          <label>Kategori<select name="kategori" id="pilih-kategori"></select></label>
+          <label>Prioritas<select name="prioritas">
+            <option value="">Otomatis</option>
+            <option>TINGGI</option><option>SEDANG</option><option>RENDAH</option>
+          </select></label>
+        </div>
+        <label>Penyulang (opsional)<input name="penyulang" placeholder="PYL-01" maxlength="20"></label>
+        <label>Keterangan<textarea name="keterangan" rows="2" maxlength="500"></textarea></label>
+        <button class="tombol" type="submit">Simpan laporan</button>
+        <p id="pesan-form" class="pesan"></p>
+      </form>
+    </section>
+
+    <section class="panel regu">
+      <div class="judul-panel"><h2>Regu lapangan</h2><span id="info-sla" class="kecil"></span></div>
+      <table>
+        <thead><tr><th>Regu</th><th>Posko</th><th>Status</th><th>Tiket</th><th></th></tr></thead>
+        <tbody id="tabel-regu"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
